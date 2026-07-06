@@ -1,0 +1,56 @@
+[receiver]
+device_name = "VoiceStick S3"
+
+[text_injection]
+restore_clipboard = true
+paste_hotkey = "ctrl+v"
+paste_delay_ms = 80
+restore_delay_ms = 120
+
+[transcript]
+strip_final_period = true
+final_period_chars = [".", "\u3002"]
+
+[asr]
+provider = "aliyun_paraformer"
+
+[asr.mock]
+text = "hello from VoiceStick mock ASR"
+
+[asr.openai]
+# Prefer setting OPENAI_API_KEY in the environment instead of storing it here.
+api_key = ""
+model = "gpt-4o-mini-transcribe"
+# OpenAI GPT-4o transcribe models accept ISO language hints such as "zh".
+language = "zh"
+prompt = "This is short push-to-talk dictation for coding. Preserve code terms and punctuation."
+response_format = "text"
+timeout_seconds = 30.0
+base_url = ""
+
+[asr.aliyun_paraformer]
+# Prefer setting DASHSCOPE_API_KEY in the environment instead of storing it here.
+api_key = ""
+model = "paraformer-realtime-v2"
+# "file" uses Recognition.call(local_file). "stream" feeds chunks through send_audio_frame.
+mode = "file"
+language_hints = ["zh", "en"]
+vocabulary_id = ""
+disfluency_removal_enabled = false
+semantic_punctuation_enabled = false
+max_sentence_silence_ms = 800
+punctuation_prediction_enabled = true
+inverse_text_normalization_enabled = true
+chunk_bytes = 3200
+
+[asr.volcengine]
+# Not validated in this baseline. Kept as a future provider placeholder.
+# Fill these from the Volcengine/Doubao ASR console and current official docs.
+# The exact streaming protocol still needs validation in Phase 2.
+app_id = ""
+access_token = ""
+cluster = ""
+endpoint = ""
+audio_format = "wav"
+sample_rate = 16000
+language = "zh-CN"

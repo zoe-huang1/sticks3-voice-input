@@ -1,0 +1,48 @@
+# Local receiver configuration and credentials
+receiver/config.toml
+*.local.toml
+.env
+.env.*
+
+# Audio captures and local samples
+receiver/samples/*
+!receiver/samples/.gitkeep
+*.wav
+*.ogg
+*.mp3
+*.m4a
+*.pcm
+
+# ESP-IDF build output
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/sdkconfig.defaults.bak
+managed_components/
+
+# Python environments and caches
+receiver/venv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Logs and temporary files
+*.log
+*_log.txt
+tmp/
+.cache/
+
+# Windows and editor files
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+
+# Locally built binaries
+receiver/VoiceStickReceiver.exe
+*.bin
+*.elf
+*.map

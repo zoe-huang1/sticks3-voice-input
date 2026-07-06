@@ -1,0 +1,1 @@
+"""VoiceStick Windows receiver package."""

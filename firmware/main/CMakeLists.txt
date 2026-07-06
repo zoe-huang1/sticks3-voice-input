@@ -1,0 +1,23 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "audio/audio_recorder.c"
+        "audio/opus_codec.c"
+        "ble/ble_audio.c"
+        "ble/ble_hid.c"
+        "buttons/button_task.c"
+        "generated/ui_assets.c"
+    INCLUDE_DIRS
+        "."
+        "audio"
+        "ble"
+        "buttons"
+        "generated"
+    REQUIRES
+        bt
+        driver
+        esp-opus
+        esp_hid
+        nvs_flash
+        spi_flash
+)
