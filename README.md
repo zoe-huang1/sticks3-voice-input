@@ -5,28 +5,18 @@ combines ESP-IDF firmware, BLE HID keyboard reports, Opus audio over a custom
 BLE service, and a Python receiver that turns speech into text and pastes the
 transcript at the active cursor.
 
-Recommended GitHub repository name: `sticks3-voice-input`.
-
-Suggested GitHub description:
-
-```text
-BLE push-to-talk voice input device for M5Stack StickS3, with ESP-IDF firmware, Opus audio, Windows receiver, and cloud ASR transcription.
-```
-
-Suggested GitHub topics:
-
-```text
-sticks3, m5stack, esp32-s3, esp-idf, ble-hid, push-to-talk, voice-input, speech-to-text, opus, windows-receiver, asr, dashscope, paraformer
-```
+Use it as a reference build for a StickS3 voice input remote: hold the front
+button, speak, release, and the Windows receiver transcribes the clip and
+pastes the text into the active app.
 
 This is a verified reference build, not a consumer one-click installer. It is
 intended for developers and hardware tinkerers who are comfortable with
 ESP-IDF, Windows PowerShell, Python virtual environments, BLE pairing, and
 cloud ASR credentials.
 
-## Status
+## Verified Build
 
-Daily-use baseline verified on one M5Stack StickS3 and Windows 10 setup:
+This build has been verified on one M5Stack StickS3 and Windows 10 setup:
 
 - BLE HID keyboard shortcuts.
 - Front button push-to-talk recording.
@@ -38,7 +28,7 @@ Daily-use baseline verified on one M5Stack StickS3 and Windows 10 setup:
   auto-shutdown through M5PM1 `SYS_CMD=0xA1`.
 
 OpenAI transcription support is implemented in the receiver but has not been
-cloud-verified in this baseline. Volcengine/Doubao is kept as a future provider
+cloud-verified in this build. Volcengine/Doubao is kept as a future provider
 candidate.
 
 ## Hardware
@@ -51,6 +41,25 @@ candidate.
 
 The currently verified hardware target is StickS3. Other ESP32-S3 boards will
 need pin, power, display, codec, and enclosure changes.
+
+## Prerequisites
+
+- M5Stack StickS3.
+- Windows 10 or Windows 11 host with Bluetooth.
+- Git for cloning the repository.
+- Python 3.10 or newer for the Windows receiver.
+- ESP-IDF v5.5.x for Windows for building and flashing the firmware.
+- DashScope API key for the verified Alibaba Paraformer ASR path.
+
+## Quick Start
+
+1. Clone or download this repository.
+2. Build and flash the firmware from `firmware/`.
+3. Create the receiver Python virtual environment in `receiver/`.
+4. Configure ASR credentials with environment variables or `config.toml`.
+5. Pair `VoiceStick S3` in Windows Bluetooth settings.
+6. Run `python main.py app` from `receiver/`.
+7. Click `Start`, hold the StickS3 front button to speak, then release.
 
 ## Firmware
 
@@ -69,8 +78,9 @@ Flash to the serial port used by your StickS3:
 python flash_soft.py COM6
 ```
 
-Use the actual COM port shown by Windows Device Manager. If flashing leaves the
-board in download mode, power-cycle the StickS3 manually.
+Use the actual COM port shown by Windows Device Manager under `Ports (COM &
+LPT)`. If flashing leaves the board in download mode, power-cycle the StickS3
+manually.
 
 Useful build options:
 
@@ -132,6 +142,9 @@ $env:DASHSCOPE_API_KEY="<your DashScope API key>"
 python main.py ptt
 ```
 
+This path requires a DashScope account, internet access, and an API key.
+Provider usage may be billed by Alibaba Cloud.
+
 OpenAI transcription can be selected if you have an OpenAI API key:
 
 ```powershell
@@ -167,8 +180,8 @@ Button shortcuts:
 - Voice recordings are sent to the cloud ASR provider configured by the user.
 - Do not commit `receiver\config.toml`, local samples, logs, or generated
   receiver/firmware build artifacts.
-- If a credential was ever stored in a local file before publishing, rotate it
-  in the provider console before making the repository public.
+- If a credential is accidentally stored in a local file or commit, rotate it
+  in the provider console before sharing the repository.
 
 ## Documentation
 
@@ -181,7 +194,7 @@ Button shortcuts:
 - `docs/troubleshooting.md`
 - `docs/release-notes.md`
 
-Agent-oriented project notes are in `AGENTS.md`.
+Agent-oriented contributor notes are in `AGENTS.md`.
 
 ## Limits
 
@@ -189,5 +202,5 @@ Agent-oriented project notes are in `AGENTS.md`.
 - Tested on one StickS3 hardware setup.
 - No signed installer or binary release in this repository.
 - No prebuilt firmware image in this repository.
-- True streaming ASR is not part of this baseline; the current flow records a
+- True streaming ASR is not part of this build; the current flow records a
   bounded push-to-talk clip and transcribes after release.

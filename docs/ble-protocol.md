@@ -30,6 +30,11 @@ Characteristics:
 - Audio state read/notify: `8f2f0b84-4b9f-8a6e-9c3d-5e4a1f2d7b9e`
 - Audio control read/write: `8f2f0b84-4b9f-8a6f-9c3d-5e4a1f2d7b9f`
 
+The current Windows receiver relies on button-driven recording state from the
+device. The control characteristic is reserved for host-to-device control and
+should be treated as an internal extension point until stable command values
+are documented.
+
 ## Opus Packet
 
 Audio data notifications carry fragmented Opus frames:
@@ -54,4 +59,3 @@ Current states:
 
 - `0`: idle
 - `1`: recording
-

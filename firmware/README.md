@@ -2,9 +2,6 @@
 
 ESP-IDF firmware for the M5Stack StickS3 voice input device.
 
-The ESP-IDF project name is `sticks3_voice_input`, matching the recommended
-public repository slug `sticks3-voice-input`.
-
 ## Target
 
 - Board: M5Stack StickS3, ESP32-S3-PICO-1-N8R8.
@@ -48,7 +45,7 @@ after flashing, power-cycle it manually.
 
 ## Layout
 
-- `main/` contains the project-owned firmware sources.
+- `main/` contains the firmware application sources.
 - `main/audio/` handles ES8311/I2S capture, prompt tones, and Opus wrapping.
 - `main/ble/` contains BLE HID and custom BLE audio transport code.
 - `main/buttons/` contains front and side button behavior.
@@ -69,4 +66,5 @@ conversion scratch files, or build output.
 
 `components/esp-opus/` contains only the Opus sources needed by this firmware
 build, plus the upstream license and notice files. The project root MIT license
-applies to project-owned code only. See `../THIRD_PARTY_NOTICES.md`.
+does not change the license of vendored third-party code. See
+`../THIRD_PARTY_NOTICES.md`.

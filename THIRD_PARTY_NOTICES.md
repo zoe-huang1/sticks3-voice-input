@@ -8,7 +8,7 @@ code and dependencies that keep their own licenses.
 The firmware vendors a minimal ESP-IDF component derived from `esp-opus`, which
 packages the Opus codec for ESP32 targets. The local component manifest uses
 `BSD-3-Clause` to reflect the Opus codec license in `COPYING`; this repository's
-root MIT license applies only to project-owned code.
+root MIT license applies only to original StickS3 VoiceStick code.
 
 Important files:
 

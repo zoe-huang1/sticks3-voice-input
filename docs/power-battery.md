@@ -1,7 +1,7 @@
 # Power and Battery
 
-The current firmware is tuned for the StickS3 daily-use baseline rather than
-maximum battery life.
+The firmware is tuned for reliable daily push-to-talk use on StickS3 rather
+than maximum battery life.
 
 ## Backlight
 
@@ -29,4 +29,3 @@ through the official M5PM1 `SYS_CMD=0xA1` command.
 
 USB/VIN or charging power suppresses auto-shutdown. Active recording also
 suppresses auto-shutdown.
-

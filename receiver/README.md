@@ -16,7 +16,7 @@ Edit `config.toml`, or set ASR credentials in environment variables.
 
 ## Daily Use
 
-Launch the resident window:
+For most users, launch the resident receiver window:
 
 ```powershell
 python main.py app
@@ -34,6 +34,9 @@ Run terminal push-to-talk mode:
 python main.py
 python main.py ptt
 ```
+
+The terminal modes are useful for diagnostics, scripting, or running without
+the GUI window.
 
 Build the optional local launcher executable:
 

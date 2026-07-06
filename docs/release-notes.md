@@ -1,9 +1,9 @@
 # Release Notes
 
-## Daily-Use Baseline
+## Verified Build
 
-This first public export represents the current daily-use baseline verified on
-one M5Stack StickS3 and Windows 10 setup.
+This repository contains the verified StickS3 VoiceStick reference build tested
+on one M5Stack StickS3 and Windows 10 setup.
 
 Verified behavior:
 
@@ -25,7 +25,8 @@ Verified behavior:
 Known limits:
 
 - Windows receiver only.
-- OpenAI provider is implemented but not cloud-verified in this baseline.
+- OpenAI provider support is implemented but has not been cloud-verified in
+  this build.
 - No signed installer, prebuilt firmware, or prebuilt receiver executable.
-- True streaming ASR is deferred.
-
+- True streaming ASR is not included; the current flow transcribes after each
+  push-to-talk clip is released.
